@@ -1,229 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUCA | Footballer</title>
+SKILLS – FOOTBALL STYLE
+============================= */
+.skills { max-width: 800px; margin: auto; }
 
-  <!-- =============================
-       EASY-TO-EDIT FOOTBALL PROFILE
-       ============================= -->
-  <script>
-    const PLAYER = {
-      name: "LUCA",
-      nickname: "The Flame",
-      position: "Attacking Midfielder",
-      club: "Your Club Name",
-      age: 18,
-      height: "178 cm",
-      preferredFoot: "Right",
-      bio: "Creative attacking midfielder with explosive pace, sharp vision, and a winning mentality.",
-      stats: {
-        matches: 24,
-        goals: 11,
-        assists: 14
-      },
-      skills: {
-        pace: 88,
-        shooting: 82,
-        passing: 90,
-        dribbling: 91,
-        defense: 65,
-        physical: 78
-      }
-    };
-  </script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+.skill { margin-bottom: 20px; }
 
-  <style>
-    :root {
-      --yellow: #FFD60A;
-      --orange: #FF8800;
-      --red: #E63946;
-      --dark: #0b0b0b;
-      --light: #ffffff;
-    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+.skill label { display: flex; justify-content: space-between; }
 
-    body {
-      background: linear-gradient(180deg, #000, #111);
-      color: var(--light);
-      overflow-x: hidden;
-    }
 
-    section { padding: 100px 8%; }
+.bar {
+height: 14px;
+border-radius: 10px;
+background: #222;
+overflow: hidden;
+margin-top: 6px;
+}
 
-    /* =============================
-       HERO – FOOTBALL ENERGY
-       ============================= */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 60px;
-    }
 
-    .hero-text h1 {
-      font-size: clamp(3.5rem, 6vw, 5rem);
-      background: linear-gradient(to right, var(--yellow), var(--orange), var(--red));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glow 2s infinite alternate;
-    }
+.bar span {
+display: block;
+height: 100%;
+background: linear-gradient(to right, var(--yellow), var(--red));
+animation: fill 2s ease forwards;
+}
 
-    @keyframes glow {
-      from { text-shadow: 0 0 10px rgba(255,200,0,.3); }
-      to { text-shadow: 0 0 30px rgba(255,80,0,.7); }
-    }
 
-    .hero-text h2 {
-      color: var(--yellow);
-      letter-spacing: 2px;
-      margin-top: 10px;
-    }
+@keyframes fill { from { width: 0; } to { width: var(--value); } }
 
-    .hero-text p { max-width: 500px; margin-top: 25px; opacity: .9; }
 
-    .pitch {
-      width: 360px;
-      height: 520px;
-      border-radius: 20px;
-      background: repeating-linear-gradient(
-        0deg,
-        #1e7f3b,
-        #1e7f3b 40px,
-        #1b6f34 40px,
-        #1b6f34 80px
-      );
-      position: relative;
-      box-shadow: 0 40px 80px rgba(0,0,0,.6);
-    }
-
-    .player-dot {
-      position: absolute;
-      top: 55%;
-      left: 50%;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--yellow), var(--red));
-      transform: translate(-50%, -50%);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255,136,0,.7); }
-      100% { box-shadow: 0 0 0 20px rgba(255,136,0,0); }
-    }
-
-    /* =============================
-       STATS SECTION
-       ============================= */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
-      text-align: center;
-    }
-
-    .stat {
-      padding: 40px 20px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #111, #000);
-      box-shadow: inset 0 0 0 1px rgba(255,136,0,.2);
-    }
-
-    .stat h3 { font-size: 2.5rem; color: var(--orange); }
-    .stat p { margin-top: 10px; opacity: .8; }
-
-    /* =============================
-       SKILLS – FOOTBALL STYLE
-       ============================= */
-    .skills { max-width: 800px; margin: auto; }
-
-    .skill { margin-bottom: 20px; }
-
-    .skill label { display: flex; justify-content: space-between; }
-
-    .bar {
-      height: 14px;
-      border-radius: 10px;
-      background: #222;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .bar span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(to right, var(--yellow), var(--red));
-      animation: fill 2s ease forwards;
-    }
-
-    @keyframes fill { from { width: 0; } to { width: var(--value); } }
-
-    footer {
-      text-align: center;
-      padding: 40px;
-      background: #000;
-      opacity: .7;
-    }
-  </style>
+footer {
+text-align: center;
+padding: 40px;
+background: #000;
+opacity: .7;
+}
+</style>
 </head>
 <body>
 
-  <section class="hero">
-    <div class="hero-text">
-      <h1 id="name"></h1>
-      <h2 id="position"></h2>
-      <p id="bio"></p>
-    </div>
 
-    <div class="pitch">
-      <div class="player-dot"></div>
-    </div>
-  </section>
+<section class="hero">
+<div class="hero-text">
+<h1 id="name"></h1>
+<h2 id="position"></h2>
+<p id="bio"></p>
+</div>
 
-  <section>
-    <div class="stats">
-      <div class="stat"><h3 id="matches"></h3><p>Matches</p></div>
-      <div class="stat"><h3 id="goals"></h3><p>Goals</p></div>
-      <div class="stat"><h3 id="assists"></h3><p>Assists</p></div>
-    </div>
-  </section>
 
-  <section>
-    <div class="skills" id="skills"></div>
-  </section>
+<div class="pitch">
+<div class="player-dot"></div>
+</div>
+</section>
 
-  <footer>© <span id="year"></span> LUCA · Football Profile</footer>
 
-  <script>
-    name.textContent = PLAYER.name;
-    position.textContent = `${PLAYER.position} · ${PLAYER.club}`;
-    bio.textContent = PLAYER.bio;
+<section>
+<div class="stats">
+<div class="stat"><h3 id="matches"></h3><p>Matches</p></div>
+<div class="stat"><h3 id="goals"></h3><p>Goals</p></div>
+<div class="stat"><h3 id="assists"></h3><p>Assists</p></div>
+</div>
+</section>
 
-    matches.textContent = PLAYER.stats.matches;
-    goals.textContent = PLAYER.stats.goals;
-    assists.textContent = PLAYER.stats.assists;
 
-    const skillsContainer = document.getElementById("skills");
-    Object.entries(PLAYER.skills).forEach(([skill, value]) => {
-      const div = document.createElement("div");
-      div.className = "skill";
-      div.innerHTML = `
-        <label><span>${skill.toUpperCase()}</span><span>${value}</span></label>
-        <div class="bar"><span style="--value:${value}%"></span></div>
-      `;
-      skillsContainer.appendChild(div);
-    });
+<section>
+<div class="skills" id="skills"></div>
+</section>
 
-    year.textContent = new Date().getFullYear();
-  </script>
+
+<footer>© <span id="year"></span> LUCA · Football Profile</footer>
+
+
+<script>
+name.textContent = PLAYER.name;
+position.textContent = `${PLAYER.position} · ${PLAYER.club}`;
+bio.textContent = PLAYER.bio;
+
+
+matches.textContent = PLAYER.stats.matches;
+goals.textContent = PLAYER.stats.goals;
+assists.textContent = PLAYER.stats.assists;
+
+
+const skillsContainer = document.getElementById("skills");
+Object.entries(PLAYER.skills).forEach(([skill, value]) => {
+const div = document.createElement("div");
+div.className = "skill";
+div.innerHTML = `
+<label><span>${skill.toUpperCase()}</span><span>${value}</span></label>
+<div class="bar"><span style="--value:${value}%"></span></div>
+`;
+skillsContainer.appendChild(div);
+});
+
+
+year.textContent = new Date().getFullYear();
+</script>
+
 
 </body>
 </html>
-
